@@ -1,0 +1,428 @@
+{
+  "contaminante": "PM10",
+  "unidad": "µg/m³",
+  "tipo_objetivo": "Concentración horaria observada sin redondear; no es NowCast.",
+  "modelo": "Random Forest de regresión multi-salida",
+  "configuracion_seleccionada": {
+    "n_estimators": 160,
+    "max_depth": 20,
+    "min_samples_leaf": 4,
+    "max_features": 0.8,
+    "max_samples": 0.85
+  },
+  "seleccion": "Menor media de RMSE de los tres horizontes en 2022–2023, sin consultar 2024.",
+  "periodos": {
+    "entrenamiento_inicial": "2014–2021",
+    "validacion": "2022–2023",
+    "reentrenamiento_final": "2014–2023",
+    "prueba": "2024"
+  },
+  "muestras": {
+    "entrenamiento": 51819,
+    "validacion": 16238,
+    "reentrenamiento": 68057,
+    "prueba": 8384
+  },
+  "n_variables": 40,
+  "variables": [
+    "PM10_t_menos_0",
+    "PM10_t_menos_1",
+    "PM10_t_menos_2",
+    "PM10_t_menos_3",
+    "PM10_t_menos_4",
+    "PM10_t_menos_5",
+    "PM10_t_menos_6",
+    "PM10_t_menos_12",
+    "PM10_t_menos_24",
+    "PM10_t_menos_48",
+    "PM10_t_menos_72",
+    "PM10_t_menos_168",
+    "PM10_media_3h",
+    "PM10_std_3h",
+    "PM10_cob_3h",
+    "PM10_media_6h",
+    "PM10_std_6h",
+    "PM10_cob_6h",
+    "PM10_media_12h",
+    "PM10_std_12h",
+    "PM10_cob_12h",
+    "PM10_media_24h",
+    "PM10_std_24h",
+    "PM10_cob_24h",
+    "PM10_media_168h",
+    "PM10_std_168h",
+    "PM10_cob_168h",
+    "PM10_cambio_1h",
+    "hora_sen",
+    "hora_cos",
+    "dia_semana_sen",
+    "dia_semana_cos",
+    "dia_anio_sen",
+    "dia_anio_cos",
+    "ET_actual",
+    "ET_media_3h",
+    "RH_actual",
+    "RH_media_3h",
+    "WS_actual",
+    "WS_media_3h"
+  ],
+  "meteorologia": [
+    "ET",
+    "RH",
+    "WS"
+  ],
+  "seleccion_meteorologia": "Cobertura >=75% en entrenamiento 2014–2021, tras control de calidad.",
+  "evaluacion": "Orígenes con PM10 actual, al menos 2 de las últimas 3 horas y tres objetivos horarios observados. Mismos casos para ambos modelos.",
+  "estrategia": "Tres salidas directas desde el mismo origen; en prueba se incorporan observaciones reales solo cuando ya son pasado de un nuevo origen.",
+  "configuraciones_validacion": [
+    {
+      "config": 1,
+      "parametros": {
+        "n_estimators": 160,
+        "max_depth": 14,
+        "min_samples_leaf": 3,
+        "max_features": 0.8,
+        "max_samples": 0.85
+      },
+      "RMSE_promedio_validacion": 34.545516749650446,
+      "metricas": [
+        {
+          "modelo": "RF_config_1",
+          "horizonte": 1,
+          "n": 16238,
+          "MAE": 15.703202771166806,
+          "RMSE": 26.662474267274234,
+          "R2": 0.8392975284076958,
+          "sesgo": -1.0833322059730626,
+          "sobreestimacion_pct": 57.463973395738385,
+          "subestimacion_pct": 42.53602660426161
+        },
+        {
+          "modelo": "RF_config_1",
+          "horizonte": 2,
+          "n": 16238,
+          "MAE": 21.958907068848884,
+          "RMSE": 35.969399209466246,
+          "R2": 0.7075692825589657,
+          "sesgo": -0.6354244473602213,
+          "sobreestimacion_pct": 58.42468284271462,
+          "subestimacion_pct": 41.57531715728538
+        },
+        {
+          "modelo": "RF_config_1",
+          "horizonte": 3,
+          "n": 16238,
+          "MAE": 25.65276690797161,
+          "RMSE": 41.00467677221086,
+          "R2": 0.6206148666854924,
+          "sesgo": -0.3305950885545556,
+          "sobreestimacion_pct": 59.958122921542056,
+          "subestimacion_pct": 40.04187707845794
+        }
+      ],
+      "segundos": 26.790367666999828
+    },
+    {
+      "config": 2,
+      "parametros": {
+        "n_estimators": 160,
+        "max_depth": 20,
+        "min_samples_leaf": 4,
+        "max_features": 0.8,
+        "max_samples": 0.85
+      },
+      "RMSE_promedio_validacion": 34.31888087171004,
+      "metricas": [
+        {
+          "modelo": "RF_config_2",
+          "horizonte": 1,
+          "n": 16238,
+          "MAE": 15.632605471464107,
+          "RMSE": 26.550145191653613,
+          "R2": 0.8406487559245276,
+          "sesgo": -1.0108270216139208,
+          "sobreestimacion_pct": 57.463973395738385,
+          "subestimacion_pct": 42.53602660426161
+        },
+        {
+          "modelo": "RF_config_2",
+          "horizonte": 2,
+          "n": 16238,
+          "MAE": 21.807355768413434,
+          "RMSE": 35.72454380662015,
+          "R2": 0.7115370734819685,
+          "sesgo": -0.37976625971556977,
+          "sobreestimacion_pct": 58.874245596748366,
+          "subestimacion_pct": 41.12575440325163
+        },
+        {
+          "modelo": "RF_config_2",
+          "horizonte": 3,
+          "n": 16238,
+          "MAE": 25.413770014450993,
+          "RMSE": 40.68195361685637,
+          "R2": 0.626563190896477,
+          "sesgo": 0.029053346743368704,
+          "sobreestimacion_pct": 59.958122921542056,
+          "subestimacion_pct": 40.04187707845794
+        }
+      ],
+      "segundos": 31.511910910000097
+    }
+  ],
+  "metricas": [
+    {
+      "modelo": "Random Forest",
+      "horizonte": 1,
+      "n": 8384,
+      "MAE": 17.807844524337938,
+      "RMSE": 30.971299287731334,
+      "R2": 0.823917915576419,
+      "sesgo": -1.9709293466884228,
+      "sobreestimacion_pct": 55.152671755725194,
+      "subestimacion_pct": 44.847328244274806
+    },
+    {
+      "modelo": "Random Forest",
+      "horizonte": 2,
+      "n": 8384,
+      "MAE": 24.013539346835042,
+      "RMSE": 40.32667700432411,
+      "R2": 0.7025040513105957,
+      "sesgo": -2.719648939046953,
+      "sobreestimacion_pct": 55.84446564885496,
+      "subestimacion_pct": 44.155534351145036
+    },
+    {
+      "modelo": "Random Forest",
+      "horizonte": 3,
+      "n": 8384,
+      "MAE": 27.353172215104653,
+      "RMSE": 45.44914546715888,
+      "R2": 0.6230906909046547,
+      "sesgo": -3.0569213008720784,
+      "sobreestimacion_pct": 57.144561068702295,
+      "subestimacion_pct": 42.85543893129771
+    },
+    {
+      "modelo": "Persistencia",
+      "horizonte": 1,
+      "n": 8384,
+      "MAE": 20.481989503816795,
+      "RMSE": 35.29888231314487,
+      "R2": 0.7712725810066023,
+      "sesgo": -0.05283874045801527,
+      "sobreestimacion_pct": 48.62833969465649,
+      "subestimacion_pct": 48.07967557251908
+    },
+    {
+      "modelo": "Persistencia",
+      "horizonte": 2,
+      "n": 8384,
+      "MAE": 31.750119274809162,
+      "RMSE": 52.403645448553576,
+      "R2": 0.4976352229118435,
+      "sesgo": -0.11581583969465649,
+      "sobreestimacion_pct": 48.79532442748092,
+      "subestimacion_pct": 48.95038167938932
+    },
+    {
+      "modelo": "Persistencia",
+      "horizonte": 3,
+      "n": 8384,
+      "MAE": 39.76550572519084,
+      "RMSE": 64.01211083825831,
+      "R2": 0.2523304098383089,
+      "sesgo": -0.11712786259541985,
+      "sobreestimacion_pct": 48.36593511450381,
+      "subestimacion_pct": 49.916507633587784
+    }
+  ],
+  "mejora_RMSE_pct": [
+    12.259830175421728,
+    23.04604639783282,
+    28.999145830393157
+  ],
+  "importancias": [
+    {
+      "variable": "PM10_t_menos_0",
+      "importancia": 0.4267417574342845
+    },
+    {
+      "variable": "PM10_media_24h",
+      "importancia": 0.07948565905328374
+    },
+    {
+      "variable": "hora_cos",
+      "importancia": 0.06948524237801562
+    },
+    {
+      "variable": "hora_sen",
+      "importancia": 0.0570959587873573
+    },
+    {
+      "variable": "PM10_media_3h",
+      "importancia": 0.05693026403315965
+    },
+    {
+      "variable": "WS_actual",
+      "importancia": 0.043125235383763935
+    },
+    {
+      "variable": "WS_media_3h",
+      "importancia": 0.022968184052640284
+    },
+    {
+      "variable": "PM10_cambio_1h",
+      "importancia": 0.01916396432936425
+    },
+    {
+      "variable": "dia_anio_cos",
+      "importancia": 0.017520483458047065
+    },
+    {
+      "variable": "PM10_media_168h",
+      "importancia": 0.014724791866126893
+    },
+    {
+      "variable": "dia_anio_sen",
+      "importancia": 0.013438147555947993
+    },
+    {
+      "variable": "RH_media_3h",
+      "importancia": 0.012876669837073366
+    },
+    {
+      "variable": "RH_actual",
+      "importancia": 0.011051049317953823
+    },
+    {
+      "variable": "PM10_std_168h",
+      "importancia": 0.010800947304989796
+    },
+    {
+      "variable": "ET_actual",
+      "importancia": 0.010735365879830441
+    }
+  ],
+  "errores_por_nivel": [
+    {
+      "horizonte": 1,
+      "grupo": "Todas",
+      "n": 8384,
+      "MAE": 17.807844524337938,
+      "RMSE": 30.971299287731334,
+      "sesgo": -1.9709293466884228
+    },
+    {
+      "horizonte": 1,
+      "grupo": "PM10 observado >=132",
+      "n": 1287,
+      "MAE": 47.836158823626846,
+      "RMSE": 65.8273663924435,
+      "sesgo": -31.199294326544457
+    },
+    {
+      "horizonte": 1,
+      "grupo": "PM10 observado <132",
+      "n": 7097,
+      "MAE": 12.362382990847049,
+      "RMSE": 18.63765484626708,
+      "sesgo": 3.3294659934658277
+    },
+    {
+      "horizonte": 2,
+      "grupo": "Todas",
+      "n": 8384,
+      "MAE": 24.013539346835042,
+      "RMSE": 40.32667700432411,
+      "sesgo": -2.719648939046953
+    },
+    {
+      "horizonte": 2,
+      "grupo": "PM10 observado >=132",
+      "n": 1289,
+      "MAE": 62.537622431666684,
+      "RMSE": 83.38439526092846,
+      "sesgo": -49.37653189536997
+    },
+    {
+      "horizonte": 2,
+      "grupo": "PM10 observado <132",
+      "n": 7095,
+      "MAE": 17.01459035510171,
+      "RMSE": 25.661210815810826,
+      "sesgo": 5.756844666407644
+    },
+    {
+      "horizonte": 3,
+      "grupo": "Todas",
+      "n": 8384,
+      "MAE": 27.353172215104653,
+      "RMSE": 45.44914546715888,
+      "sesgo": -3.0569213008720784
+    },
+    {
+      "horizonte": 3,
+      "grupo": "PM10 observado >=132",
+      "n": 1288,
+      "MAE": 71.74121368330174,
+      "RMSE": 94.93320629780673,
+      "sesgo": -60.8130372777958
+    },
+    {
+      "horizonte": 3,
+      "grupo": "PM10 observado <132",
+      "n": 7096,
+      "MAE": 19.296267281192897,
+      "RMSE": 28.367699932021015,
+      "sesgo": 7.426432331917908
+    }
+  ],
+  "banda_error_90_validacion": [
+    35.32481681512932,
+    49.94321448922472,
+    57.41801057000383
+  ],
+  "cobertura_banda_prueba_pct": [
+    86.66507633587787,
+    87.24952290076335,
+    87.42843511450383
+  ],
+  "banda_nota": "Rango empírico de error absoluto percentil 90 de validación; no es garantía probabilística.",
+  "ultima_proyeccion": {
+    "origen": "2024-12-31 23:00:00",
+    "PM10_observado": 507.0,
+    "predicciones": [
+      {
+        "horizonte": 1,
+        "fecha": "2025-01-01 00:00:00",
+        "prediccion": 444.81655535436784,
+        "banda_inferior": 409.4917385392385,
+        "banda_superior": 480.1413721694972
+      },
+      {
+        "horizonte": 2,
+        "fecha": "2025-01-01 01:00:00",
+        "prediccion": 416.57582003066375,
+        "banda_inferior": 366.63260554143903,
+        "banda_superior": 466.51903451988846
+      },
+      {
+        "horizonte": 3,
+        "fecha": "2025-01-01 02:00:00",
+        "prediccion": 390.9465635753135,
+        "banda_inferior": 333.5285530053097,
+        "banda_superior": 448.36457414531736
+      }
+    ],
+    "nota": "Demostración retrospectiva desde el último dato de 2024. No es pronóstico del día actual; todavía sin valores observados en el archivo para estas horas."
+  },
+  "versiones": {
+    "python": "3.12.14",
+    "sklearn": "1.8.0",
+    "numpy": "2.3.5",
+    "pandas": "2.2.3"
+  },
+  "tiempo_reentrenamiento_s": 42.87357044400005
+}
