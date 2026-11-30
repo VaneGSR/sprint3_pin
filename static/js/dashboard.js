@@ -19,7 +19,7 @@ function chart(id,series,{unit='µg/m³',time=true,zero=false,xticks=null}={}){
  if(xmin===xmax)xmax=xmin+1;if(ymax===ymin)ymax=ymin+1;let dy=ymax-ymin;ymax+=dy*.1;if(ymin<0)ymin-=dy*.1;
  const X=x=>pad.l+(x-xmin)/(xmax-xmin)*(w-pad.l-pad.r),Y=y=>height-pad.b-(y-ymin)/(ymax-ymin)*(height-pad.t-pad.b);
  const tick=x=>{if(!time)return String(x);const d=new Date(x);return xmax-xmin<172800000?d.toISOString().slice(11,16):d.toISOString().slice(5,10).split('-').reverse().join('/')};
- let svg=`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${height}" viewBox="0 0 ${w} ${height}" style="font:12px Arial,sans-serif" role="img"><title>${escapeText(el.getAttribute('aria-label'))}</title><rect width="100%" height="100%" fill="white"/><text x="${pad.l}" y="17" fill="#263746">${escapeText(unit)}</text>`;
+ let svg=`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${height}" viewBox="0 0 ${w} ${height}" style="font:14px Arial,sans-serif" role="img"><title>${escapeText(el.getAttribute('aria-label'))}</title><rect width="100%" height="100%" fill="white"/><text x="${pad.l}" y="17" fill="#263746">${escapeText(unit)}</text>`;
  for(let i=0;i<=4;i++){let yy=ymin+(ymax-ymin)*i/4;svg+=`<line x1="${pad.l}" x2="${w-pad.r}" y1="${Y(yy)}" y2="${Y(yy)}" stroke="#e0e5e9"/><text x="${pad.l-8}" y="${Y(yy)+4}" text-anchor="end" fill="#536475">${fmt(yy,unit==='ppm'?3:0)}</text>`}
  const ticks=xticks||Array.from({length:5},(_,i)=>xmin+(xmax-xmin)*i/4);
  for(const xx of ticks)svg+=`<text x="${X(xx)}" y="${height-pad.b+21}" text-anchor="middle" fill="#536475">${escapeText(tick(xx))}</text>`;

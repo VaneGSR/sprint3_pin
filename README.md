@@ -48,7 +48,7 @@ Esto filtra PIN de los once Excel, aplica controles de calidad, genera indicador
 
 - `app.py`: servidor Flask ligero y descargas del reporte/guion.
 - `templates/`: plantilla de la página, seis secciones.
-- `static/css/`: estilos (12 px texto, 14 px subtítulos, 16 px títulos).
+- `static/css/`: estilos (14 px texto, 16 px subtítulos, 18 px títulos).
 - `static/js/`: gráficos SVG e interacción sin CDN.
 - `static/figuras/`: doce figuras en SVG y PNG.
 - `static/datos/`: resultados JSON servidos al navegador.

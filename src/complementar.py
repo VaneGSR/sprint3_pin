@@ -22,5 +22,5 @@ def main():
   ax.scatter(a.loc[ok,'anio'],a.loc[ok,field],color=blue,s=30,label='Cobertura horaria ≥75 %')
   ax.scatter(a.loc[~ok,'anio'],a.loc[~ok,field],facecolors='white',edgecolors=gray,s=35,label='Cobertura horaria <75 %')
   ax.set(ylabel=label,xticks=[2014,2016,2018,2020,2022,2024]);ax.grid(axis='y',alpha=.15)
- axes[0].legend(fontsize=7);save(fig,'otros_contaminantes');print(rows)
+ axes[0].legend(fontsize=8.5);save(fig,'otros_contaminantes');print(rows)
 if __name__=='__main__':main()
