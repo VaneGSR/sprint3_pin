@@ -15,15 +15,19 @@ python -m venv .venv
 
 3. Abre http://127.0.0.1:5000 en el navegador. Mantén la terminal abierta mientras presentas. Ctrl+C detiene el servidor.
 
-La web ya contiene datos y figuras calculados. Para verla no necesitas ejecutar el análisis, abrir los Excel ni cargar el modelo de 54 MB. No abras la plantilla HTML con doble clic o Live Server: contiene referencias que procesa Flask.
+La web ya contiene datos y figuras calculados. Para verla no necesitas ejecutar el análisis, abrir los Excel ni cargar el modelo de 54 MB. Abre la URL del servidor en lugar de abrir el HTML con doble clic: las rutas de datos y descargas necesitan un servidor HTTP.
 
 ## Presentación entre seis personas
 
-Usa los seis enlaces superiores o el botón **Modo exposición**. En ese modo, Anterior/Siguiente (o las flechas del teclado, fuera de los filtros) cambian entre las partes. Cada sección muestra su expositor sugerido. El PDF `reportes/Guion_Exposicion_6_Integrantes.pdf` contiene el reparto, explicaciones breves de los gráficos y transiciones. Esta asignación es para exponer; no afirma quién realizó el análisis.
+Usa los seis enlaces superiores o el botón **Modo exposición**. En ese modo, Anterior/Siguiente (o las flechas del teclado, fuera de los filtros) cambian entre las partes. Cada sección muestra su expositor sugerido. El PDF `static/descargas/Guion_Exposicion_6_Integrantes.pdf` contiene el reparto, explicaciones breves de los gráficos y transiciones. Esta asignación es para exponer; no afirma quién realizó el análisis.
+
+## Publicar en Netlify
+
+Conecta el repositorio en Netlify. `netlify.toml` publica únicamente `static/`, sin comando de compilación ni servidor Flask. El dashboard, los datos precalculados, `/health` y las dos descargas se sirven directamente; los datos originales y el modelo quedan fuera del sitio publicado.
 
 ## Publicar en Render
 
-1. Crea o usa tu repositorio de GitHub del Sprint III y sube el contenido de esta carpeta. **No subas un ZIP dentro del repositorio**: deben verse `app.py`, `requirements.txt`, `templates/` y `static/` en la raíz.
+1. Crea o usa tu repositorio de GitHub del Sprint III y sube el contenido de esta carpeta. **No subas un ZIP dentro del repositorio**: deben verse `app.py`, `requirements.txt` y `static/` en la raíz.
 2. En Render crea un **Web Service**, conecta el repositorio y selecciona el entorno Python.
 3. Build Command: `pip install -r requirements.txt`.
 4. Start Command: `gunicorn app:app --bind 0.0.0.0:$PORT --workers 1 --threads 4 --timeout 90`.
@@ -31,7 +35,7 @@ Usa los seis enlaces superiores o el botón **Modo exposición**. En ese modo, A
 6. Opcional: Render puede leer `render.yaml` mediante un Blueprint. Fija Python 3.12.8 como indica ese archivo. No selecciones Static Site para esta versión Flask.
 7. Comparte la URL que Render genere. Comprueba `/health` y las seis secciones antes de la clase. Si el servicio se ha detenido por inactividad, ábrelo con anticipación.
 
-No se ha desplegado el proyecto en tu cuenta. No requiere claves API, base de datos ni servicios externos para las gráficas. Para un repositorio más pequeño de presentación puedes omitir `data/raw/`, `data/processed/` y `models/`: conserva la copia completa local para reproducibilidad. GitHub impone límites por archivo; ninguno de los archivos individuales de esta entrega supera 100 MB.
+No requiere claves API, base de datos ni servicios externos para las gráficas. Para un repositorio más pequeño de presentación puedes omitir `data/raw/`, `data/processed/` y `models/`: conserva la copia completa local para reproducibilidad. GitHub impone límites por archivo; ninguno de los archivos individuales de esta entrega supera 100 MB.
 
 ## Reproducir el análisis completo
 
@@ -47,7 +51,7 @@ Esto filtra PIN de los once Excel, aplica controles de calidad, genera indicador
 ## Estructura
 
 - `app.py`: servidor Flask ligero y descargas del reporte/guion.
-- `templates/`: plantilla de la página, seis secciones.
+- `static/index.html`: dashboard de seis secciones.
 - `static/css/`: estilos (14 px texto, 16 px subtítulos, 18 px títulos).
 - `static/js/`: gráficos SVG e interacción sin CDN.
 - `static/figuras/`: doce figuras en SVG y PNG.
@@ -57,8 +61,8 @@ Esto filtra PIN de los once Excel, aplica controles de calidad, genera indicador
 - `data/resultados/`: tablas, métricas y predicciones con horas de origen y objetivo.
 - `models/`: modelo Random Forest y metadatos (formato joblib).
 - `src/`: preparación, análisis, entrenamiento, visualizaciones, documentos y pruebas.
-- `reportes/`: reporte DOCX editable y guion PDF.
-- `render.yaml`: configuración de despliegue.
+- `static/descargas/`: reporte DOCX editable y guion PDF.
+- `netlify.toml` y `render.yaml`: configuración de despliegue.
 
 ## Criterios que deben mantenerse al modificar el proyecto
 
