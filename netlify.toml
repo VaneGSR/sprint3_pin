@@ -1,0 +1,17 @@
+[build]
+  publish = "static"
+
+[[redirects]]
+  from = "/static/*"
+  to = "/:splat"
+  status = 200
+
+[[redirects]]
+  from = "/health"
+  to = "/health.json"
+  status = 200
+
+[[headers]]
+  for = "/descargas/*"
+  [headers.values]
+    Content-Disposition = "attachment"
