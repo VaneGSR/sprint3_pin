@@ -1,0 +1,13 @@
+[build]
+  command = "python export_netlify.py"
+  publish = "dist"
+
+[[redirects]]
+  from = "/health"
+  to = "/health.json"
+  status = 200
+
+[[headers]]
+  for = "/descargas/*"
+  [headers.values]
+    Content-Disposition = "attachment"
